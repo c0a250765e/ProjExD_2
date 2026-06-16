@@ -13,8 +13,7 @@ DELTA = {
 }
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
-
+    #画面内かどうかを判定する関数
 def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     """
     引数：こうかとんRect or 爆弾Rect
@@ -29,7 +28,7 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
         tate = False
     return yoko, tate
 
-
+    # ゲームオーバー画面を表示
 def gameover(screen: pg.Surface) -> None:
     """
     ゲームオーバー画面を表示
@@ -38,6 +37,7 @@ def gameover(screen: pg.Surface) -> None:
     black.fill((0, 0, 0))
     black.set_alpha(200)
 
+    #ゲームオーバーの文字を作成
     font = pg.font.Font(None, 80)
     txt = font.render("Game Over", True, (255, 255, 255))
     txt_rct = txt.get_rect(center=(WIDTH//2, HEIGHT//2 + 20))
@@ -57,15 +57,15 @@ def gameover(screen: pg.Surface) -> None:
 
     screen.blit(black, (0, 0))
     pg.display.update()
+    #5秒間表示
     time.sleep(5)
-
 
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     """
     爆弾画像リストと加速度リストを生成
     """
     bb_imgs = []
-
+    #爆弾画像を作成
     for r in range(1, 11):
         bb_img = pg.Surface((20*r, 20*r))
         pg.draw.circle(bb_img, (255, 0, 0),
@@ -74,7 +74,6 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
         bb_imgs.append(bb_img)
     bb_accs = [a for a in range(1, 11)]
     return bb_imgs, bb_accs
-
 
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
@@ -146,7 +145,6 @@ def main():
         pg.display.update()
         tmr += 1
         clock.tick(50)
-
 
 if __name__ == "__main__":
     pg.init()
